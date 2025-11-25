@@ -35,3 +35,7 @@ npm start
 ## Notes
 - This scaffold uses local sentence-transformers for classification and Prophet for forecasting.
 - Tip-generation using an LLM is not included in this minimal scaffold — I can add a local LLM integration (Ollama / HF) next.
+
+# Docker command
+- docker exec -it infra-db-1 psql -U dev -d expenses
+- \dt

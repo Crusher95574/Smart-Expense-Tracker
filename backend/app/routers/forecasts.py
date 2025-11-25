@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from .. import db, crud
-from ..worker import generate_user_forecast
+from worker.forecast_worker import generate_user_forecast
 from ..schemas import ForecastOut
 from typing import Optional
 
