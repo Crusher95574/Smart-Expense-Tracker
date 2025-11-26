@@ -31,7 +31,7 @@ def generate_user_forecast(user_id: int, horizon_days: int = 30):
         daily = df.groupby(pd.Grouper(key='date', freq='D')).amount.sum().reset_index().rename(columns={'date':'ds','amount':'y'})
         # If daily has too many zeros, aggregate to months for stable forecast
         if daily['y'].count() < 60:  # not enough data points -> use monthly
-            monthly = df.groupby(pd.Grouper(key='date', freq='M')).amount.sum().reset_index().rename(columns={'date':'ds','amount':'y'})
+            monthly = df.groupby(pd.Grouper(key='date', freq='ME')).amount.sum().reset_index().rename(columns={'date':'ds','amount':'y'})
             series = monthly
             freq = 'M'
             periods = 1  # one month ahead

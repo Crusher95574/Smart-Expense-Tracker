@@ -1,18 +1,30 @@
-# seed_demo.py
 import requests
+import random
+from datetime import date, timedelta
 
-rows = [
-    {"date":"2024-06-01","amount":45.2,"merchant":"Cafe Blue","note":"coffee"},
-    {"date":"2024-06-03","amount":120.0,"merchant":"SuperMart","note":"groceries"},
-    {"date":"2024-06-07","amount":15.0,"merchant":"Uber","note":"ride home"}
-]
+URL = "http://localhost:8000/api/expenses/"
+
+categories = ["Food", "Transport", "Shopping", "Bills", "Entertainment", "Health"]
+merchants = ["Amazon", "Flipkart", "Uber", "Zomato", "Swiggy", "Netflix", "Apollo Pharmacy", "Big Bazaar"]
+notes = ["lunch", "cab ride", "movie", "groceries", "medicine", "snacks", "subscription"]
+
+start_date = date(2024, 6, 1)
+
+rows = []
+
+for i in range(50):
+    row = {
+        "user_id": 1,
+        "date": (start_date + timedelta(days=i * 5)).isoformat(),  # spread across months
+        "amount": round(random.uniform(50, 1500), 2),
+        "currency": "INR",
+        "category": random.choice(categories),
+        "merchant": random.choice(merchants),
+        "note": random.choice(notes)
+    }
+    rows.append(row)
 
 for r in rows:
-    resp = requests.post("http://localhost:8000/api/expenses/", json={**r, "user_id":1})
+    resp = requests.post(URL, json=r)
     print("Status:", resp.status_code)
-    print("Raw:", resp.text)
-
-    try:
-        print("JSON:", resp.json())
-    except Exception:
-        print("Response is not JSON")
+    print("Response:", resp.text)

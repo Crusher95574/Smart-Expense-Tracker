@@ -17,7 +17,7 @@ def get_db():
 @router.post("/", response_model=ExpenseOut)
 def add_expense(payload: ExpenseCreate, db: Session = Depends(get_db)):
     exp = crud.create_expense(db, user_id=payload.user_id, date_=payload.date, amount=payload.amount,
-                              currency=payload.currency, merchant=payload.merchant, note=payload.note)
+                              currency=payload.currency, category=payload.category, merchant=payload.merchant, note=payload.note)
     return exp
 
 @router.post("/import-csv")

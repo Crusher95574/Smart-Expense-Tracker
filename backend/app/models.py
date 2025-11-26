@@ -17,7 +17,7 @@ class Expense(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     date = Column(Date, nullable=False)
     amount = Column(Numeric(12,2))
-    currency = Column(Text, default='USD')
+    currency = Column(Text, default='INR')
     category = Column(Text)
     merchant = Column(Text)
     note = Column(Text)

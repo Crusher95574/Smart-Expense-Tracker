@@ -32,7 +32,7 @@ export default function Dashboard(){
           <h4>Category totals (inferred)</h4>
           <ul>
             {forecast.category_counts && Object.entries(forecast.category_counts).map(([k,v])=>(
-              <li key={k}>{k}: ${parseFloat(v).toFixed(2)}</li>
+              <li key={k}>{k}: ₹{parseFloat(v).toFixed(2)}</li>
             ))}
           </ul>
         </>
